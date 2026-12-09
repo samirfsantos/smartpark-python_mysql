@@ -38,7 +38,7 @@ def ler_opcao():
 
 
 def main():
-    # Testa o banco antes de abrir o menu: conexão e tabelas
+    # Testa o banco antes de abrir o menu
     try:
         mov.contar_veiculos()
     except mysql.connector.Error:
