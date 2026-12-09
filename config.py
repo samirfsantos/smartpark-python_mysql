@@ -16,3 +16,10 @@ FATURAMENTO_INICIAL = 0.00      # faturamento ao iniciar
 HORAS_SIMULACAO = 5             # tabela de preços simula de 1 até 5 horas
 
 LINHA = "=" * 40                # usar isso para nao ter que escrever repetidamente na criacao do menu
+
+TAMANHO_PLACA = 7               # serve para o padrao antigo e o novo do mercosul
+
+DB_HOST = "localhost"
+DB_USER = "root"
+DB_PASSWORD = "1234"
+DB_NAME = "db_smartpark"

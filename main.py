@@ -1,10 +1,13 @@
 # main.py
 # Menu principal e controle da execução do SmartPark.
+# Na Fase 02, os contadores e o faturamento ficam salvos no MySQL:
+# o main busca os valores atuais no banco sempre que precisa deles.
 
-import config
-from movimentacao import registrar_entrada, registrar_saida   # fiz assim por conta do que o professor fala no item 7, aí só vai poder chamar diretamente essas duas funcoes
-import financeiro as fin                            # isso é só para importar normal e usar o nome mais curto
-import relatorios as rel                            # isso é só para importar normal e usar o nome mais curto
+import mysql.connector
+import config                                                # import
+from movimentacao import registrar_entrada, registrar_saida  # from ... import
+import movimentacao as mov                                   # import ... as (apelido)
+import relatorios as rel                                     # import ... as (apelido)
 
 
 def exibir_menu():
@@ -23,7 +26,7 @@ def exibir_menu():
 
 
 def ler_opcao():
-    """Vai ler a opção do menu. Repete até o usuário digitar um número inteiro."""
+    """Lê a opção do menu. Repete até o usuário digitar um número inteiro."""
     while True:
         try:
             opcao = int(input("Escolha uma opção: "))
@@ -34,11 +37,13 @@ def ler_opcao():
 
 
 def main():
-
-    ocupadas = config.OCUPACAO_INICIAL
-    total_entradas = 0
-    total_saidas = 0
-    faturamento = config.FATURAMENTO_INICIAL
+    # Testa o banco antes de abrir o menu: conexão e tabelas
+    try:
+        mov.contar_veiculos()
+    except mysql.connector.Error:
+        print("[ERRO] Não foi possível acessar o banco. Verifique se o MySQL está ligado")
+        print("e se o script banco.sql foi executado.")
+        return
 
     executando = True
 
@@ -48,35 +53,32 @@ def main():
 
         match opcao:
             case 1:
-                # Só altera os contadores se a entrada foi aceita
-                if registrar_entrada(ocupadas):
-                    ocupadas = ocupadas + 1
-                    total_entradas = total_entradas + 1
+                registrar_entrada()
 
             case 2:
-                horas = registrar_saida(ocupadas)
-                # horas = 0 significa saída recusada: nada é alterado
-                if horas > 0:
-                    valor = fin.calcular_valor(horas)
-                    ocupadas = ocupadas - 1
-                    total_saidas = total_saidas + 1
-                    faturamento = faturamento + valor
-                    rel.exibir_comprovante(horas, valor, ocupadas)
+                resultado = registrar_saida()
+                # None significa saída recusada: nada foi alterado
+                if resultado is not None:
+                    placa, modelo, cor, horas, valor = resultado
+                    rel.exibir_comprovante(placa, modelo, cor, horas, valor, mov.contar_veiculos())
 
             case 3:
-                rel.exibir_vagas(ocupadas)
+                rel.exibir_vagas(mov.contar_veiculos())
 
             case 4:
-                rel.exibir_faturamento(faturamento, total_saidas)
+                entradas, saidas, faturamento = mov.buscar_resumo()
+                rel.exibir_faturamento(faturamento, saidas)
 
             case 5:
-                rel.exibir_relatorio(total_entradas, total_saidas, ocupadas, faturamento)
+                entradas, saidas, faturamento = mov.buscar_resumo()
+                rel.exibir_relatorio(entradas, saidas, mov.contar_veiculos(), faturamento)
 
             case 6:
                 rel.exibir_tabela_precos()
 
             case 0:
-                rel.exibir_resumo_final(total_entradas, total_saidas, faturamento)
+                entradas, saidas, faturamento = mov.buscar_resumo()
+                rel.exibir_resumo_final(entradas, saidas, faturamento)
                 print("\nObrigado por utilizar o SmartPark. Até logo!")
                 executando = False
 

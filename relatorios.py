@@ -65,14 +65,16 @@ def exibir_tabela_precos():
     print("\n" + "=" * 33)
 
 
-def exibir_comprovante(horas, valor, ocupadas):
-    """comprovante de saída."""
+def exibir_comprovante(placa, modelo, cor, horas, valor, ocupadas):
+    """Comprovante de saída."""
     print("\n======= COMPROVANTE DE SAÍDA =======\n")
+    print(f"Veículo:              {placa} - {modelo} ({cor})")
     print(f"Tempo de permanência: {horas} hora(s)")
     print(f"Tarifa por hora:      {formatar_moeda(config.TARIFA_POR_HORA)}")
     print(f"Valor pago:           {formatar_moeda(valor)}")
     print(f"Vagas disponíveis:    {config.CAPACIDADE_MAXIMA - ocupadas}")
-    print("\n" + "=" * 33)
+    print("\n" + config.LINHA)
+
 
 
 def exibir_resumo_final(entradas, saidas, faturamento):
@@ -80,6 +82,6 @@ def exibir_resumo_final(entradas, saidas, faturamento):
     print("\n======= RESUMO FINAL =======\n")
     print(f"Total de entradas: {entradas}")
     print(f"Total de saídas:   {saidas}")
-    print(f"Faturamento :       {formatar_moeda(faturamento)}")
+    print(f"Faturamento :      {formatar_moeda(faturamento)}")
     print("\n" + "=" * 33)
 
