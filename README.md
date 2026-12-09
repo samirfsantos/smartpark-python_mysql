@@ -1,6 +1,8 @@
 # SmartPark — Sistema de Controle de Estacionamento
 
-Projeto da Fase 01 da disciplina **Programação Estruturada em Python**.
+Projeto da Fase 02 da disciplina **Programação Estruturada em Python** </BR>
+INTEGRANDO COM O MYSQL</BR>
+~~Projeto da Fase 01 da disciplina **Programação Estruturada em Python**.~~
 
 O SmartPark é um sistema de terminal que controla a entrada e a saída de veículos 
 de um estacionamento, acompanha a ocupação das vagas, calcula as cobranças e 
@@ -9,7 +11,7 @@ apresenta o faturamento e um relatório das movimentações.
 
 ## Integrantes
 
-Samir Freitas dos Santos - samirsantos@gmail.com
+Samir Freitas dos Santos - samirsantos@gmail.com</br>
 Gabriel Henrique Santos Araújo - gabriel.santos.araujo@maisunifacisa.com.br
 
 
