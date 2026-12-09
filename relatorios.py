@@ -85,3 +85,9 @@ def exibir_resumo_final(entradas, saidas, faturamento):
     print(f"Faturamento :      {formatar_moeda(faturamento)}")
     print("\n" + "=" * 33)
 
+def exibir_veiculos(veiculos):
+    """Mostra todos os veículos estacionados."""
+    print("\n======= VEÍCULOS ESTACIONADOS =======\n")
+    for placa, modelo, cor, data_entrada in veiculos:
+        print(f"{placa} - {modelo} - {cor} - entrada: {data_entrada}")
+    print("\n" + config.LINHA)

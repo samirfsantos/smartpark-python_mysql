@@ -172,3 +172,13 @@ def registrar_saida():
 
     modelo, cor = veiculo
     return placa, modelo, cor, horas, valor
+
+def listar_veiculos():
+    """exibe a placa, modelo, cor e data de entrada de todos os veículos estacionados."""
+    conexao = conectar()
+    cursor = conexao.cursor()
+    cursor.execute("SELECT placa, modelo, cor, data_entrada FROM veiculos_estacionados "
+                   "ORDER BY data_entrada")
+    veiculos = cursor.fetchall()
+    conexao.close()
+    return veiculos

@@ -21,6 +21,7 @@ def exibir_menu():
     print("4 - Consultar faturamento")
     print("5 - Relatório de movimentações")
     print("6 - Consultar tabela de preços")
+    print("7 - Listar veículos estacionados")
     print("0 - Encerrar sistema")
     print(config.LINHA)
 
@@ -75,6 +76,9 @@ def main():
 
             case 6:
                 rel.exibir_tabela_precos()
+
+            case 7:
+                rel.exibir_veiculos(mov.listar_veiculos())
 
             case 0:
                 entradas, saidas, faturamento = mov.buscar_resumo()

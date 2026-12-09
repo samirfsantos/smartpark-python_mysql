@@ -24,6 +24,7 @@ Gabriel Henrique Santos Araújo - gabriel.santos.araujo@maisunifacisa.com.br
 4. **Consultar faturamento** — mostra o total arrecadado, as saídas e a média por saída.
 5. **Relatório de movimentações** — resumo de entradas, saídas, ocupação e faturamento.
 6. **Tabela de preços** — tarifa por hora e simulação de 1 a 5 horas.
+7. **Listar todos os carros** - mostra todos os carros estacionados no momento
 0. **Encerrar** — exibe o resumo final e fecha o programa.
 
 
